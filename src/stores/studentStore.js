@@ -7,7 +7,7 @@ export const studentStore = defineStore('student', () => {
     const studentsData = ref([])
 
     function getStudent() {
-        return fetch('${VITE_API_URL}/api/students')
+        return fetch(`${VITE_API_URL}/api/students`)
             .then(res => {
                 if (!res.ok) throw new Error('api error')
                 return res.json()
@@ -22,7 +22,8 @@ export const studentStore = defineStore('student', () => {
 
     // yeni öğrenci eklemek için
     function addStudent(studentData) {
-        return fetch('${VITE_API_URL}/api/students', {
+        console.log("dsadsa", VITE_API_URL)
+        return fetch(`${VITE_API_URL}/api/students`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(studentData)

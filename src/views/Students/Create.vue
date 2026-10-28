@@ -52,7 +52,7 @@ export default {
     methods: {
         async saveStudent(){
             try {
-                const res = await fetch('${VITE_API_URL}', {
+                const res = await fetch(`${VITE_API_URL}/api/students`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(this.model.student)
