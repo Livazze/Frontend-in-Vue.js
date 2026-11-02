@@ -34,7 +34,7 @@
 //webten eklediklerimi db ye kaydekmet için
 
 <script>
-const res = import.meta.env.VITE_API_URL;
+const VITE_API_URL = import.meta.env.VITE_API_URL;
 
 export default {
   name: 'studentEdit',
@@ -52,12 +52,12 @@ export default {
   },
   mounted() {
     this.studentId = this.$route.params.id; // URL'deki id'yi alır
-    this.getStudentsData(this.id);    // Mevcut öğrenci verisini backend'den çeker
+    this.getStudentsData(this.studentId);    // Mevcut öğrenci verisini backend'den çeker
   },
   methods: {
-    async getStudentsData(id) {
+    async getStudentsData(studentId) {
       try {
-        const res = await fetch(`${VITE_API_URL}api/students/${id}`);
+        const res = await fetch(`${VITE_API_URL}/api/students/${studentId}`);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         this.model.student = {
@@ -73,7 +73,7 @@ export default {
 
     async updateStudent() {
       try {
-        const res = await fetch(`${VITE_API_URL}api/students/${this.studentId}`, {
+        const res = await fetch(`${VITE_API_URL}/api/students/${this.studentId}`, {
           method: 'PUT',
           headers: {'Content-Type': 'application/json'},
           body: JSON.stringify(this.model.student)

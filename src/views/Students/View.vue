@@ -26,10 +26,10 @@
                         <td>{{ student.department }}</td>
                         <td>{{ student.grade_average }}</td>
                         <td>
-                            <RouterLink :to="{ path: '/students/' + student.id + '/edit' }"" class="btn btn-success ms-2">
+                            <RouterLink :to="{ path: '/students/' + student.id + '/edit' }" class="btn btn-success ms-2">
                             Edit
                         </RouterLink>
-                        <button type="button" class="btn btn-danger">
+                        <<button type="button" @click="deleteStudent(student.id)" class="btn btn-danger ms-2">
                             Delete
                         </button>
                         </td>
@@ -53,8 +53,16 @@ export default {
     },
     mounted() {
         this.store.getStudent()
-    }
+    },
+    methods: {
+        deleteStudent(studentId){
+            this.store.deleteStudent(studentId)
+            .catch(err => {
+                console.error('delete')
+            })
+        }
 
+    }
 }
 </script>
 
