@@ -57,7 +57,7 @@ export const studentStore = defineStore('student', () => {
     function deleteStudent(id) {
         return fetch(`${VITE_API_URL}/api/students/${id}`, {
             method: 'DELETE'
-    })
+        })
         .then(res => {
             if (!res.ok) {
                 throw new Error('deletion failed')
