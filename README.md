@@ -1,38 +1,37 @@
-# vue-project
+# Student Management System
 
-This template should help get you started developing with Vue 3 in Vite.
+Go ile geliştirilen RESTful API üzerine inşa edilmiş **Student Management** web arayüzü. Öğrenci kayıtlarını listeleme, ekleme, düzenleme, görüntüleme ve silme (CRUD) işlemlerini modern ve modüler bir Vue.js yapısıyla sunar.
 
-## Recommended IDE Setup
+## Özellikler
+- **Öğrenci Yönetimi (CRUD):** Yeni öğrenci ekleme (`Create`), mevcut kayıtları güncelleme (`Edit`), detay görüntüleme (`View`) ve silme (`Delete`).
+- **Durum Yönetimi (State Management):** Pinia (`studentStore.js`) ile merkezi veri akışı.
+- **Sayfa Yönlendirme:** Vue Router ile sayfa geçişleri (`Home`, `About Us`, `Students`).
+- **Dağıtıma Hazır Yapı:** `Dockerfile` ve `nginx.conf` ile konteyner ve sunucu ortamlarına uyumlu yapılandırma.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Kullanılan Teknolojiler
+- **Frontend:** Vue.js, Vite, Pinia, Vue Router, JavaScript
+- **Backend (Entegre REST API):** Go (RESTful API)
+- **Dağıtım & Ortam:** Docker, Nginx, `.env` yapılandırmaları
 
-## Recommended Browser Setup
+## Kurulum ve Çalıştırma
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+1. Depoyu klonla:
+   ```bash
+   git clone [https://github.com/Livazze/Frontend-in-Vue.js.git](https://github.com/Livazze/Frontend-in-Vue.js.git)
+   cd Frontend-in-Vue.js
 
-## Customize configuration
+ * Bağımlılıkları yükle:
+   npm install
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+ * Ortam değişkenlerini ayarla (.env / .env.development):
+   Backend API adresini ilgili çevre dosyasında tanımla.
+ * Geliştirme sunucusunu başlat:
+   npm run dev
 
-## Project Setup
+ * Üretim (production) çıktısını al:
+   npm run build
 
-```sh
-pnpm install
-```
 
-### Compile and Hot-Reload for Development
+---
 
-```sh
-pnpm dev
-```
-
-### Compile and Minify for Production
-
-```sh
-pnpm build
-```
+İstersen bu `README.md` metnine Go backend reposunun bağlantısını veya projenin canlı/Docker çalıştırma detaylarını da ekleyebiliriz; şu anki haliyle CV için gayet derli toplu ve okunaklı duruyor.
