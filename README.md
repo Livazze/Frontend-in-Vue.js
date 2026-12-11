@@ -1,37 +1,35 @@
-# Student Management System
+# Student Management System (Frontend)
 
-Go ile geliştirilen RESTful API üzerine inşa edilmiş **Student Management** web arayüzü. Öğrenci kayıtlarını listeleme, ekleme, düzenleme, görüntüleme ve silme (CRUD) işlemlerini modern ve modüler bir Vue.js yapısıyla sunar.
+A modern **Student Management** web application built with **Vue.js**, integrated with a custom **Go RESTful API** (`https://github.com/Livazze/RESTFUL-API`). It provides a clean, modular interface for managing student records with full CRUD functionality.
 
-## Özellikler
-- **Öğrenci Yönetimi (CRUD):** Yeni öğrenci ekleme (`Create`), mevcut kayıtları güncelleme (`Edit`), detay görüntüleme (`View`) ve silme (`Delete`).
-- **Durum Yönetimi (State Management):** Pinia (`studentStore.js`) ile merkezi veri akışı.
-- **Sayfa Yönlendirme:** Vue Router ile sayfa geçişleri (`Home`, `About Us`, `Students`).
-- **Dağıtıma Hazır Yapı:** `Dockerfile` ve `nginx.conf` ile konteyner ve sunucu ortamlarına uyumlu yapılandırma.
+## Backend Repository
+- **Go RESTful API:** [Livazze/RESTFUL-API](https://github.com/Livazze/RESTFUL-API)
 
-## Kullanılan Teknolojiler
+## Features
+- **Student Management (CRUD):** Create new student entries, update existing records, view details, and delete records.
+- **Centralized State Management:** Managed cleanly using Pinia (`studentStore.js`).
+- **Client-Side Routing:** Seamless navigation across views (`Home`, `About Us`, `Students`) via Vue Router.
+- **Deployment-Ready Configuration:** Includes `Dockerfile` and `nginx.conf` for containerized and production-ready setups.
+
+## Tech Stack
 - **Frontend:** Vue.js, Vite, Pinia, Vue Router, JavaScript
-- **Backend (Entegre REST API):** Go (RESTful API)
-- **Dağıtım & Ortam:** Docker, Nginx, `.env` yapılandırmaları
+- **Backend Integration:** Go (RESTful API)
+- **DevOps & Deployment:** Docker, Nginx, Environment Configurations (`.env`)
 
-## Kurulum ve Çalıştırma
+## Getting Started
 
-1. Depoyu klonla:
+1. **Clone the repository:**
    ```bash
    git clone [https://github.com/Livazze/Frontend-in-Vue.js.git](https://github.com/Livazze/Frontend-in-Vue.js.git)
    cd Frontend-in-Vue.js
 
- * Bağımlılıkları yükle:
+ * Install dependencies:
    npm install
 
- * Ortam değişkenlerini ayarla (.env / .env.development):
-   Backend API adresini ilgili çevre dosyasında tanımla.
- * Geliştirme sunucusunu başlat:
+ * Configure environment variables:
+   Set your backend API base URL inside .env or .env.development.
+ * Run the development server:
    npm run dev
 
- * Üretim (production) çıktısını al:
+ * Build for production:
    npm run build
-
-
----
-
-İstersen bu `README.md` metnine Go backend reposunun bağlantısını veya projenin canlı/Docker çalıştırma detaylarını da ekleyebiliriz; şu anki haliyle CV için gayet derli toplu ve okunaklı duruyor.
